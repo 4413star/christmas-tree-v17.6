@@ -10,7 +10,7 @@
   *{box-sizing:border-box}
   html,body{height:100%}
   body{
-    margin:0;background:#05060d;color:#ffe9d6;overflow:hidden;
+    margin:0;background:#050a12;color:#e8f3ff;overflow:hidden;
     font-family:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
     -webkit-tap-highlight-color:transparent;
   }
@@ -20,7 +20,7 @@
   /* 底部渐隐，保证文字压得住画面 */
   .vignette{
     position:fixed;left:0;right:0;bottom:0;height:38vh;pointer-events:none;z-index:2;
-    background:linear-gradient(to top,rgba(3,4,10,.92) 0%,rgba(3,4,10,.55) 42%,rgba(3,4,10,0) 100%);
+    background:linear-gradient(to top,rgba(3,7,14,.92) 0%,rgba(3,7,14,.55) 42%,rgba(3,7,14,0) 100%);
   }
 
   /* 左侧代码流 */
@@ -28,14 +28,14 @@
     position:fixed;left:max(18px,3vw);top:max(18px,3vh);z-index:3;
     width:min(38vw,420px);max-height:52vh;overflow:hidden;
     font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
-    color:#8ce8c8;opacity:.55;pointer-events:none;
+    color:#8fd8ff;opacity:.55;pointer-events:none;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);
     mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);
-    text-shadow:0 0 12px rgba(80,255,190,.22);
+    text-shadow:0 0 12px rgba(90,190,255,.24);
   }
   .code pre{margin:0;white-space:pre-wrap;word-break:break-word}
-  .code .k{color:#ff9fd0}
-  .code .n{color:#ffd98a}
+  .code .k{color:#9fd0ff}
+  .code .n{color:#d8ecff}
 
   /* 标题与祝福 */
   .greet{
@@ -46,21 +46,21 @@
     margin:0;font-family:"Monotype Corsiva","Palatino Linotype",Georgia,"Songti SC",serif;
     font-style:italic;font-weight:400;
     font-size:clamp(30px,7.2vmin,74px);line-height:1.06;letter-spacing:.01em;
-    color:#fff4e2;text-shadow:0 2px 26px rgba(255,182,120,.45),0 0 60px rgba(255,120,180,.28);
+    color:#f6fbff;text-shadow:0 2px 26px rgba(160,210,255,.5),0 0 64px rgba(110,170,255,.34);
   }
   .greet .sub{
     margin:.55em 0 0;font-size:clamp(13px,2.4vmin,20px);
-    letter-spacing:.55em;text-indent:.55em;color:#ffd9c2;opacity:.92;
+    letter-spacing:.55em;text-indent:.55em;color:#d3e8fa;opacity:.92;
   }
   .greet .date{
     margin:.7em 0 0;font-size:clamp(9.5px,1.55vmin,12.5px);line-height:1;
-    letter-spacing:.42em;text-indent:.42em;color:#f0cfa6;opacity:.62;
+    letter-spacing:.42em;text-indent:.42em;color:#c6ddf2;opacity:.62;
   }
   .greet .wish{
     margin:.75em 0 0;font-size:clamp(11.5px,1.9vmin,15px);letter-spacing:.14em;
     max-width:min(92vw,760px);margin-left:auto;margin-right:auto;line-height:1.75;
     text-wrap:balance;
-    color:#ffc7dd;opacity:.8;text-shadow:0 1px 10px rgba(255,120,170,.35);
+    color:#b7d8f2;opacity:.82;text-shadow:0 1px 12px rgba(120,180,255,.38);
   }
 
   /* 右上角按钮 */
@@ -69,18 +69,18 @@
     display:flex;gap:8px;transition:opacity .35s ease,transform .35s ease;
   }
   .hud button{
-    appearance:none;border:1px solid rgba(255,220,190,.26);border-radius:999px;
-    background:rgba(20,18,28,.55);backdrop-filter:blur(8px);
-    color:#ffe6d2;font:12px/1 "Microsoft YaHei",sans-serif;
+    appearance:none;border:1px solid rgba(200,230,255,.28);border-radius:999px;
+    background:rgba(16,24,36,.55);backdrop-filter:blur(8px);
+    color:#e4f1ff;font:12px/1 "Microsoft YaHei",sans-serif;
     padding:9px 13px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
   }
-  .hud button:hover{background:rgba(48,38,54,.75);border-color:rgba(255,210,180,.55)}
+  .hud button:hover{background:rgba(38,54,76,.78);border-color:rgba(190,224,255,.6)}
   .hud button:active{transform:scale(.96)}
-  .hud button[aria-pressed="true"]{border-color:rgba(255,190,150,.75);color:#fff}
+  .hud button[aria-pressed="true"]{border-color:rgba(170,214,255,.8);color:#fff}
 
   .tip{
     position:fixed;left:0;right:0;top:max(14px,2.2vh);z-index:5;text-align:center;
-    font-size:11px;letter-spacing:.16em;color:#cdbfb5;opacity:.4;pointer-events:none;
+    font-size:11px;letter-spacing:.16em;color:#b6cee2;opacity:.42;pointer-events:none;
     transition:opacity 1.2s ease;
     animation:tipOut 1.4s ease 9s forwards;
   }
@@ -98,7 +98,7 @@
     .greet h1{font-size:24px}
   }
   @media (prefers-reduced-motion:reduce){
-    .greet h1,.greet .sub{text-shadow:0 1px 12px rgba(255,180,130,.35)}
+    .greet h1,.greet .sub{text-shadow:0 1px 12px rgba(160,210,255,.4)}
   }
 </style>
 </head>
@@ -135,8 +135,8 @@
     sub: "圣诞快乐",                        // 副标题
     date: "DEC 25 · 2026",                 // 日期行（不想要就写成空字符串 ""）
     wish: "To 四两 · Merry Christmas",  // 祝福语（可加名字）
-    particleCount: 1900,                   // 树的粒子数（手机自动减量）
-    spiralTurns: 15,                       // 螺旋圈数，越大越密
+    particleCount: 2800,                   // 树的粒子数（手机自动减量）
+    spiralTurns: 19,                       // 螺旋圈数，越大越密
     rotateSpeed: 0.2,                      // 自转速度（弧度/秒）
     snowCount: 220,                        // 雪花数量
     gatherMs: 3200,                        // 星尘聚成树的时间
@@ -192,22 +192,22 @@
     return c;
   }
   const SPRITES = {
-    gold:  makeSprite("255,206,132"),
-    pink:  makeSprite("255,150,200"),
-    ice:   makeSprite("160,226,255"),
-    white: makeSprite("255,244,226"),
-    red:   makeSprite("255,120,120")
+    gold:  makeSprite("176,220,255"),   // 冰蓝
+    pink:  makeSprite("126,186,255"),   // 深一点的蓝
+    ice:   makeSprite("226,242,255"),   // 银白
+    white: makeSprite("246,252,255"),   // 冷白
+    red:   makeSprite("190,225,255")
   };
   const PALETTE = [
-    { key: "gold",  w: 52 },
-    { key: "white", w: 14 },
-    { key: "pink",  w: 22 },
+    { key: "gold",  w: 46 },
+    { key: "white", w: 24 },
+    { key: "pink",  w: 18 },
     { key: "ice",   w: 12 }
   ];
   function pickColor(t) {
-    // 顶部偏冰蓝、腰部偏粉，整体以暖金为主
-    if (t > 0.78 && Math.random() < 0.55) return SPRITES.ice;
-    if (t > 0.3 && t < 0.72 && Math.random() < 0.24) return SPRITES.pink;
+    // 顶部偏银白、腰部偏深蓝，整体以冰蓝为主
+    if (t > 0.72 && Math.random() < 0.6) return SPRITES.ice;
+    if (t > 0.25 && t < 0.68 && Math.random() < 0.22) return SPRITES.pink;
     const r = Math.random() * 100;
     let acc = 0;
     for (let i = 0; i < PALETTE.length; i++) {
@@ -300,9 +300,9 @@
   function drawBackground(now) {
     const g = ctx.createRadialGradient(cx, baseY - treeH * 0.42, treeH * 0.05,
                                        cx, baseY - treeH * 0.42, Math.max(W, H) * 0.95);
-    g.addColorStop(0, "#131a2e");
-    g.addColorStop(0.42, "#0a0d1a");
-    g.addColorStop(1, "#04050b");
+    g.addColorStop(0, "#111d31");
+    g.addColorStop(0.42, "#08111f");
+    g.addColorStop(1, "#04080f");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
@@ -355,8 +355,8 @@
       // 深度亮度 + 闪烁 + 淡入
       const depth = 0.5 + 0.5 * ((z3 / (treeR || 1)) * 0.5 + 0.5);
       const twinkle = 0.72 + 0.28 * Math.sin(now * 0.004 + p.ph * 3.1);
-      const alpha = Math.min(0.92, depth * twinkle * (0.2 + e * 0.62));
-      const size = p.size * (0.7 + 0.5 * e) * 2.35 * sc;
+      const alpha = Math.min(0.86, depth * twinkle * (0.2 + e * 0.6));
+      const size = p.size * (0.7 + 0.5 * e) * 2.0 * sc;
 
       ctx.globalAlpha = alpha;
       ctx.drawImage(p.sp, x - size / 2, y - size / 2, size, size);
@@ -369,8 +369,8 @@
     // 树底的星尘光晕
     const w = treeR * 2.5;
     const g = ctx.createRadialGradient(cx, baseY + treeR * 0.1, 0, cx, baseY + treeR * 0.1, w);
-    g.addColorStop(0, "rgba(255,190,130,0.10)");
-    g.addColorStop(0.5, "rgba(255,120,170,0.035)");
+    g.addColorStop(0, "rgba(186,224,255,0.11)");
+    g.addColorStop(0.5, "rgba(120,176,255,0.04)");
     g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
@@ -382,8 +382,8 @@
     // 树后的暖色体积光，让树“立”起来
     const g = ctx.createRadialGradient(cx, baseY - treeH * 0.34, treeH * 0.02,
                                        cx, baseY - treeH * 0.34, treeH * 0.9);
-    g.addColorStop(0, "rgba(255,196,150,0.075)");
-    g.addColorStop(0.42, "rgba(255,140,180,0.035)");
+    g.addColorStop(0, "rgba(176,220,255,0.075)");
+    g.addColorStop(0.42, "rgba(120,176,255,0.035)");
     g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
@@ -484,10 +484,10 @@
     ctx.globalCompositeOperation = "lighter";
 
     const g = ctx.createRadialGradient(x, y, 0, x, y, R);
-    g.addColorStop(0, "rgba(255,255,240," + (0.95 * formed) + ")");
-    g.addColorStop(0.16, "rgba(255,226,168," + (0.72 * formed) + ")");
-    g.addColorStop(0.5, "rgba(255,170,120," + (0.18 * formed) + ")");
-    g.addColorStop(1, "rgba(255,150,120,0)");
+    g.addColorStop(0, "rgba(255,255,255," + (0.95 * formed) + ")");
+    g.addColorStop(0.16, "rgba(212,236,255," + (0.72 * formed) + ")");
+    g.addColorStop(0.5, "rgba(145,196,255," + (0.18 * formed) + ")");
+    g.addColorStop(1, "rgba(120,170,255,0)");
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
@@ -496,16 +496,16 @@
     // 四芒星耀斑
     const len = R * 1.25;
     const beam = ctx.createLinearGradient(x - len, y, x + len, y);
-    beam.addColorStop(0, "rgba(255,240,210,0)");
-    beam.addColorStop(0.5, "rgba(255,250,235," + (0.34 * formed) + ")");
-    beam.addColorStop(1, "rgba(255,240,210,0)");
+    beam.addColorStop(0, "rgba(214,238,255,0)");
+    beam.addColorStop(0.5, "rgba(236,248,255," + (0.34 * formed) + ")");
+    beam.addColorStop(1, "rgba(214,238,255,0)");
     ctx.fillStyle = beam;
     ctx.fillRect(x - len, y - 0.9, len * 2, 1.8);
 
     const beam2 = ctx.createLinearGradient(x, y - len, x, y + len);
-    beam2.addColorStop(0, "rgba(255,240,210,0)");
-    beam2.addColorStop(0.5, "rgba(255,250,235," + (0.2 * formed) + ")");
-    beam2.addColorStop(1, "rgba(255,240,210,0)");
+    beam2.addColorStop(0, "rgba(214,238,255,0)");
+    beam2.addColorStop(0.5, "rgba(236,248,255," + (0.2 * formed) + ")");
+    beam2.addColorStop(1, "rgba(214,238,255,0)");
     ctx.fillStyle = beam2;
     ctx.fillRect(x - 0.6, y - len, 1.2, len * 2);
 
@@ -534,7 +534,7 @@
 
   /* ---------- 烟花 ---------- */
   function burst(x, y) {
-    const hueSet = ["255,200,120", "255,150,200", "170,225,255", "255,240,210", "255,120,120"];
+    const hueSet = ["176,220,255", "226,242,255", "126,186,255", "246,252,255", "150,205,255"];
     const tint = hueSet[(Math.random() * hueSet.length) | 0];
     const n = W < 620 ? 54 : 84;
     for (let i = 0; i < n; i++) {
@@ -809,7 +809,7 @@
     '// christmas-tree v17.7',
     'const tree = createXmasTree({',
     '  particles: ' + CONFIG.particleCount + ',',
-    '  colors: ["#ffd68c", "#ff9ed0", "#a8e8ff"],',
+    '  colors: ["#b0dcff", "#7ebaff", "#e2f2ff"],',
     '  spiralTurns: ' + CONFIG.spiralTurns + ',',
     '  rotate: true,',
     '  snow: true,',
