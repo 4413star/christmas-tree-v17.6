@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#05060d" />
-<title>Merry Christmas · 代码圣诞树 v17.6</title>
+<title>Merry Christmas · 代码圣诞树 v17.7</title>
 <meta name="description" content="粒子圣诞树：代码逐行浮现，星尘升腾聚成一棵发光圣诞树，可拖动旋转、点击放烟花。" />
 <style>
   *{box-sizing:border-box}
@@ -51,6 +51,10 @@
   .greet .sub{
     margin:.55em 0 0;font-size:clamp(13px,2.4vmin,20px);
     letter-spacing:.55em;text-indent:.55em;color:#ffd9c2;opacity:.92;
+  }
+  .greet .date{
+    margin:.7em 0 0;font-size:clamp(9.5px,1.55vmin,12.5px);line-height:1;
+    letter-spacing:.42em;text-indent:.42em;color:#f0cfa6;opacity:.62;
   }
   .greet .wish{
     margin:.75em 0 0;font-size:clamp(11.5px,1.9vmin,15px);letter-spacing:.14em;
@@ -105,6 +109,7 @@
 <main class="greet">
   <h1 id="titleText">Merry Christmas</h1>
   <p class="sub" id="subText">圣诞快乐</p>
+  <p class="date" id="dateText">DEC 25 · 2026</p>
   <p class="wish" id="wishText">祝你平安喜乐 · 得偿所愿</p>
 </main>
 
@@ -119,19 +124,22 @@
   "use strict";
 
   /* ============================================================
-   *   christmas-tree v17.6
+   *   christmas-tree v17.7
    *   单文件 · 无外部依赖 · 双击即可在浏览器打开
    *   想改成自己的：只改下面 CONFIG 里的几行就行
    * ============================================================ */
   const CONFIG = {
     title: "Merry Christmas",              // 主标题
     sub: "圣诞快乐",                        // 副标题
-    wish: "祝你平安喜乐 · 得偿所愿",         // 祝福语（可加名字，如：给 小梨 · 圣诞快乐）
-    particleCount: 2000,                   // 树的粒子数（手机自动减量）
+    date: "DEC 25 · 2026",                 // 日期行（不想要就写成空字符串 ""）
+    wish: "祝你平安喜乐 · 得偿所愿",         // 祝福语（可加名字，如：给小梨 · 圣诞快乐）
+    particleCount: 1900,                   // 树的粒子数（手机自动减量）
     spiralTurns: 15,                       // 螺旋圈数，越大越密
-    rotateSpeed: 0.26,                     // 自转速度（弧度/秒）
-    snowCount: 240,                        // 雪花数量
-    gatherMs: 2800                         // 星尘聚成树的时间
+    rotateSpeed: 0.2,                      // 自转速度（弧度/秒）
+    snowCount: 220,                        // 雪花数量
+    gatherMs: 3200,                        // 星尘聚成树的时间
+    gifts: false,                          // 树底的小礼盒（默认关，想开就改 true）
+    meteors: true                          // 偶尔划过夜空的流星
   };
 
   const canvas = document.getElementById("scene");
@@ -140,7 +148,13 @@
   document.getElementById("titleText").textContent = CONFIG.title;
   document.getElementById("subText").textContent = CONFIG.sub;
   document.getElementById("wishText").textContent = CONFIG.wish;
-  document.title = CONFIG.title + " · 代码圣诞树 v17.6";
+  const dateEl = document.getElementById("dateText");
+  if (CONFIG.date) {
+    dateEl.textContent = CONFIG.date;
+  } else {
+    dateEl.parentNode.removeChild(dateEl);
+  }
+  document.title = CONFIG.title + " · 代码圣诞树 v17.7";
 
   let W = 0, H = 0, DPR = 1;
   let cx = 0, baseY = 0, treeH = 0, treeR = 0;
@@ -362,6 +376,101 @@
     ctx.fill();
   }
 
+  function drawAura(now) {
+    // 树后的暖色体积光，让树“立”起来
+    const g = ctx.createRadialGradient(cx, baseY - treeH * 0.34, treeH * 0.02,
+                                       cx, baseY - treeH * 0.34, treeH * 0.9);
+    g.addColorStop(0, "rgba(255,196,150,0.075)");
+    g.addColorStop(0.42, "rgba(255,140,180,0.035)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(cx, baseY - treeH * 0.34, treeH * 0.62, treeH * 0.78, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function rr(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y);
+    g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r);
+    g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h);
+    g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r);
+    g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+
+  function drawGifts(now) {
+    if (!CONFIG.gifts) return;
+    const unit = treeH * 0.082 * zoom;
+    const floorY = baseY + treeR * 0.05 * zoom;
+    const items = [
+      { dx: -1.05, w: 1.22, h: 0.92, body: [116, 30, 42], ribbon: "255,214,150", tilt: -0.05 },
+      { dx: -0.02, w: 0.9,  h: 0.66, body: [34, 56, 70],  ribbon: "236,224,196", tilt: 0.03 },
+      { dx: 0.99,  w: 1.02, h: 1.16, body: [88, 24, 34],  ribbon: "255,224,170", tilt: 0.07 }
+    ];
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const w = unit * it.w * 1.35;
+      const h = unit * it.h * 1.12;
+      const x = cx + it.dx * treeR * 1.02 * zoom;
+
+      ctx.save();
+      ctx.translate(x, floorY);
+      ctx.rotate(it.tilt);
+
+      // 地面暖光
+      ctx.globalCompositeOperation = "lighter";
+      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, w * 1.05);
+      halo.addColorStop(0, "rgba(" + it.ribbon + ",0.16)");
+      halo.addColorStop(0.55, "rgba(" + it.ribbon + ",0.05)");
+      halo.addColorStop(1, "rgba(" + it.ribbon + ",0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, w * 1.05, w * 0.34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+
+      // 盒体
+      const c0 = it.body;
+      const c1 = [Math.round(c0[0] * 0.55), Math.round(c0[1] * 0.55), Math.round(c0[2] * 0.6)];
+      const bodyGrad = ctx.createLinearGradient(-w / 2, -h, w / 2, 0);
+      bodyGrad.addColorStop(0, "rgba(" + c0.join(",") + ",0.72)");
+      bodyGrad.addColorStop(1, "rgba(" + c1.join(",") + ",0.8)");
+      ctx.fillStyle = bodyGrad;
+      rr(ctx, -w / 2, -h, w, h, Math.min(w, h) * 0.08);
+      ctx.fill();
+
+      // 丝带
+      ctx.fillStyle = "rgba(" + it.ribbon + ",0.55)";
+      ctx.fillRect(-w * 0.075, -h, w * 0.15, h);
+      ctx.fillRect(-w / 2, -h * 0.58, w, h * 0.14);
+
+      // 蝴蝶结
+      ctx.fillStyle = "rgba(" + it.ribbon + ",0.62)";
+      ctx.beginPath();
+      ctx.ellipse(-w * 0.12, -h * 1.02, w * 0.13, h * 0.1, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(w * 0.12, -h * 1.02, w * 0.13, h * 0.1, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 边缘高光
+      ctx.globalCompositeOperation = "lighter";
+      ctx.strokeStyle = "rgba(" + it.ribbon + ",0.28)";
+      ctx.lineWidth = 1;
+      rr(ctx, -w / 2, -h, w, h, Math.min(w, h) * 0.08);
+      ctx.stroke();
+      ctx.globalCompositeOperation = "source-over";
+
+      ctx.restore();
+    }
+  }
+
   function drawStar(now) {
     const formed = Math.min(1, Math.max(0, (now - formStart - CONFIG.gatherMs * 0.7) / 900));
     if (formed <= 0) return;
@@ -465,6 +574,51 @@
     ctx.globalCompositeOperation = "source-over";
   }
 
+  /* ---------- 流星 ---------- */
+  let meteors = [];
+  let nextMeteor = 0;
+
+  function drawMeteors(now, dt) {
+    if (CONFIG.meteors && now > nextMeteor) {
+      nextMeteor = now + 4500 + Math.random() * 6500;
+      const fromLeft = Math.random() < 0.5;
+      const speed = 520 + Math.random() * 320;
+      const ang = (fromLeft ? 0.42 : Math.PI - 0.42) + (Math.random() - 0.5) * 0.22;
+      meteors.push({
+        x: fromLeft ? Math.random() * W * 0.35 : W - Math.random() * W * 0.35,
+        y: H * (0.05 + Math.random() * 0.3),
+        vx: Math.cos(ang) * speed,
+        vy: Math.sin(ang) * speed * 0.75,
+        life: 1
+      });
+    }
+
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      m.life -= dt / 1.3;
+      if (m.life <= 0 || m.x < -120 || m.x > W + 120 || m.y > H) { meteors.splice(i, 1); continue; }
+      const tx = m.x - m.vx * 0.16;
+      const ty = m.y - m.vy * 0.16;
+      const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+      g.addColorStop(0, "rgba(255,250,240," + (0.85 * m.life) + ")");
+      g.addColorStop(0.35, "rgba(200,230,255," + (0.3 * m.life) + ")");
+      g.addColorStop(1, "rgba(160,200,255,0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.7;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      ctx.globalAlpha = 0.9 * m.life;
+      ctx.drawImage(SPRITES.white, m.x - 4, m.y - 4, 8, 8);
+      ctx.globalAlpha = 1;
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
   /* ---------- 主循环 ---------- */
   function frame(now) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
@@ -472,7 +626,10 @@
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     drawBackground(now);
+    drawMeteors(now, dt);
+    drawAura(now);
     drawGroundGlow(now);
+    drawGifts(now);
     drawTree(now, dt);
     drawStar(now);
     drawSnow(now, dt);
@@ -647,7 +804,7 @@
 
   /* ---------- 左侧代码流：逐行打字 ---------- */
   const CODE_LINES = [
-    '// christmas-tree v17.6',
+    '// christmas-tree v17.7',
     'const tree = createXmasTree({',
     '  particles: ' + CONFIG.particleCount + ',',
     '  colors: ["#ffd68c", "#ff9ed0", "#a8e8ff"],',
