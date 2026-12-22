@@ -58,6 +58,8 @@
   }
   .greet .wish{
     margin:.75em 0 0;font-size:clamp(11.5px,1.9vmin,15px);letter-spacing:.14em;
+    max-width:min(92vw,760px);margin-left:auto;margin-right:auto;line-height:1.75;
+    text-wrap:balance;
     color:#ffc7dd;opacity:.8;text-shadow:0 1px 10px rgba(255,120,170,.35);
   }
 
@@ -110,7 +112,7 @@
   <h1 id="titleText">Merry Christmas</h1>
   <p class="sub" id="subText">圣诞快乐</p>
   <p class="date" id="dateText">DEC 25 · 2026</p>
-  <p class="wish" id="wishText">祝你平安喜乐 · 得偿所愿</p>
+  <p class="wish" id="wishText">给四两以及千金阁的朋友平安喜乐</p>
 </main>
 
 <div class="hud" id="hud">
@@ -132,7 +134,7 @@
     title: "Merry Christmas",              // 主标题
     sub: "圣诞快乐",                        // 副标题
     date: "DEC 25 · 2026",                 // 日期行（不想要就写成空字符串 ""）
-    wish: "祝你平安喜乐 · 得偿所愿",         // 祝福语（可加名字，如：给小梨 · 圣诞快乐）
+    wish: "给四两以及千金阁的朋友平安喜乐",  // 祝福语（可加名字）
     particleCount: 1900,                   // 树的粒子数（手机自动减量）
     spiralTurns: 15,                       // 螺旋圈数，越大越密
     rotateSpeed: 0.2,                      // 自转速度（弧度/秒）
